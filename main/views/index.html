@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Message Board</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        background-color: #000000;
+      }
+      .container {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        justify-items: center;
+        width: 1200px;
+        height: 800px;
+        padding: 1rem;
+        border: 1px solid #ccc;
+      }
+      .text {
+        color: #ffffff;
+        font-size: 2rem;
+      }
+      .date-and-time {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 1rem;
+        color: #ffffff;
+        font-size: 1.2rem;
+      }
+      #time {
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+      .message {
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="container">
+      <div class="date-and-time">
+        <span id="weather"></span>
+        <span id="date"></span>
+        <span id="time"></span>
+      </div>
+      <div class="message">
+        <p class="text">Brak komunikatów</p>
+      </div>
+    </section>
+    <script>
+      const timeElement = document.getElementById("time");
+      function updateTime() {
+        const currentTime = new Date();
+        const formattedTime = currentTime.toLocaleTimeString("pl-PL", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+        timeElement.textContent = formattedTime;
+      }
+      setInterval(updateTime, 1000);
+      updateTime();
+      const dateElement = document.getElementById("date");
+      const options = {
+        weekday: "long",
+        // year: "none",
+        month: "long",
+        day: "numeric",
+      };
+      function updateDate() {
+        const currentDate = new Date();
+        const formattedDate = currentDate.toLocaleDateString("pl-PL", options);
+        dateElement.textContent = formattedDate;
+      }
+      setInterval(updateDate, 3600000); // Update every hour
+      updateDate();
+
+      function fetchMessage() {
+        fetch("/msg")
+          .then((response) => response.text())
+          .then((message) => {
+            const messageElement = document.querySelector(".message .text");
+            messageElement.textContent = message;
+          })
+          .catch((error) => {
+            console.error("Error fetching message:", error);
+          });
+      }
+      setInterval(fetchMessage, 10000); // Update every 10 seconds
+      fetchMessage();
+
+      function fetchWeather() {
+        fetch("/weather")
+          .then((response) => response.text())
+          .then((weather) => {
+            const weatherElement = document.getElementById("weather");
+            weatherElement.textContent = weather;
+          })
+          .catch((error) => {
+            console.error("Error fetching weather:", error);
+          });
+      }
+      setInterval(fetchWeather, 3600000); // Update every 1 hour
+      fetchWeather();
+    </script>
+  </body>
+</html>

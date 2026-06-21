@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Treść wiadomości</title>
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        background-color: #000000;
+        color: #ffffff;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      textarea {
+        width: 600px;
+        height: 200px;
+        padding: 1rem;
+        background-color: #000000;
+        color: #ffffff;
+      }
+      button {
+        background-color: #109c00;
+        color: #000000;
+        border: none;
+        border-radius: 1rem;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <form action="/edit" method="POST">
+      <label for="msg">Edytuj wiadomość:</label>
+      <textarea id="msg" name="msg">{{.msg}}</textarea>
+      <button type="submit">Zapisz</button>
+    </form>
+  </body>
